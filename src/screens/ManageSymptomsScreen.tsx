@@ -1,0 +1,275 @@
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { getSymptoms, addSymptom, deleteSymptom, updateSymptomOrder } from '../services/database';
+import { useRouter } from 'expo-router';
+import { FlatList } from 'react-native';
+
+const ICONS = ['eye', 'water', 'medical', 'sunny', 'thermometer', 'fitness', 'nutrition', 'medkit'];
+const COLORS = ['#FF76A0', '#76D6FF', '#A8E6CF', '#FFD3B6', '#E6A8D7', '#FFF59D'];
+
+export default function ManageSymptomsScreen() {
+    const router = useRouter();
+    const [symptoms, setSymptoms] = useState<any[]>([]);
+    const [newName, setNewName] = useState('');
+    const [selectedIcon, setSelectedIcon] = useState(ICONS[0]);
+    const [selectedColor, setSelectedColor] = useState(COLORS[0]);
+
+    useEffect(() => {
+        loadSymptoms();
+    }, []);
+
+    const loadSymptoms = () => {
+        const data = getSymptoms();
+        setSymptoms(data);
+    };
+
+    const handleAdd = () => {
+        if (!newName.trim()) {
+            Alert.alert("Error", "Please enter a symptom name.");
+            return;
+        }
+        addSymptom(newName, selectedIcon, selectedColor);
+        setNewName('');
+        loadSymptoms();
+    };
+
+    const handleDelete = (id: number) => {
+        Alert.alert(
+            "Delete Symptom",
+            "Are you sure?",
+            [
+                { text: "Cancel", style: "cancel" },
+                {
+                    text: "Delete",
+                    style: "destructive",
+                    onPress: () => {
+                        deleteSymptom(id);
+                        loadSymptoms();
+                    }
+                }
+            ]
+        );
+    };
+
+    const renderItem = ({ item }: { item: any }) => (
+        <View>
+            <View
+                style={styles.itemContainer}
+            >
+                <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
+                    <Ionicons name={item.icon} size={24} color="white" />
+                </View>
+                <Text style={styles.itemName}>{item.name}</Text>
+
+                <View style={styles.actionsContainer}>
+                    <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.deleteButton}>
+                        <Ionicons name="trash-outline" size={24} color="#FF5252" />
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </View>
+    );
+
+    return (
+        <View style={{ flex: 1 }}>
+            <SafeAreaView style={styles.container}>
+                <View style={styles.header}>
+                    <TouchableOpacity onPress={() => router.back()}>
+                        <Ionicons name="arrow-back" size={24} color="#333" />
+                    </TouchableOpacity>
+                    <Text style={styles.headerTitle}>Manage Symptoms</Text>
+                    <View style={{ width: 24 }} />
+                </View>
+
+                <View style={styles.formContainer}>
+                    <Text style={styles.sectionTitle}>Add New Symptom</Text>
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Symptom Name (e.g., Headache)"
+                        value={newName}
+                        onChangeText={setNewName}
+                    />
+
+                    <Text style={styles.label}>Select Icon:</Text>
+                    <FlatList
+                        data={ICONS}
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        renderItem={({ item }) => (
+                            <TouchableOpacity
+                                style={[styles.selectionItem, selectedIcon === item && styles.selectedItem]}
+                                onPress={() => setSelectedIcon(item)}
+                            >
+                                <Ionicons name={item as any} size={24} color="#555" />
+                            </TouchableOpacity>
+                        )}
+                        keyExtractor={item => item}
+                        style={styles.selectionList}
+                        // Disable drag for this list
+                        onDragEnd={() => { }}
+                    />
+
+                    <Text style={styles.label}>Select Color:</Text>
+                    <FlatList
+                        data={COLORS}
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        renderItem={({ item }) => (
+                            <TouchableOpacity
+                                style={[styles.colorItem, { backgroundColor: item }, selectedColor === item && styles.selectedColor]}
+                                onPress={() => setSelectedColor(item)}
+                            />
+                        )}
+                        keyExtractor={item => item}
+                        style={styles.selectionList}
+                        // Disable drag for this list
+                        onDragEnd={() => { }}
+                    />
+
+                    <TouchableOpacity style={styles.addButton} onPress={handleAdd}>
+                        <Text style={styles.addButtonText}>Add Symptom</Text>
+                    </TouchableOpacity>
+                </View>
+
+                <FlatList
+                    data={symptoms}
+                    keyExtractor={(item) => item.id.toString()}
+                    renderItem={renderItem}
+                    contentContainerStyle={styles.listContent}
+                />
+            </SafeAreaView>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#FFFBF5',
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: 20,
+    },
+    headerTitle: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        color: '#333',
+    },
+    formContainer: {
+        padding: 20,
+        backgroundColor: 'white',
+        margin: 20,
+        borderRadius: 15,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    sectionTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        marginBottom: 15,
+        color: '#333',
+    },
+    input: {
+        borderWidth: 1,
+        borderColor: '#DDD',
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 15,
+        fontSize: 16,
+    },
+    label: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#666',
+        marginBottom: 10,
+    },
+    selectionList: {
+        marginBottom: 15,
+    },
+    selectionItem: {
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        backgroundColor: '#F0F0F0',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 10,
+    },
+    selectedItem: {
+        borderWidth: 2,
+        borderColor: '#FF76A0',
+        backgroundColor: '#FFE5E5',
+    },
+    colorItem: {
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        marginRight: 10,
+    },
+    selectedColor: {
+        borderWidth: 3,
+        borderColor: '#333',
+    },
+    addButton: {
+        backgroundColor: '#FF76A0',
+        padding: 15,
+        borderRadius: 100,
+        alignItems: 'center',
+        marginTop: 10,
+    },
+    addButtonText: {
+        color: 'white',
+        fontWeight: 'bold',
+        fontSize: 16,
+    },
+    listContent: {
+        paddingHorizontal: 20,
+        paddingBottom: 40,
+    },
+    itemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'white',
+        padding: 15,
+        borderRadius: 15,
+        marginBottom: 10,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
+    },
+    iconContainer: {
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 15,
+    },
+    itemName: {
+        flex: 1,
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#333',
+    },
+    actionsContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    dragHandle: {
+        padding: 5,
+        marginRight: 5,
+    },
+    deleteButton: {
+        padding: 5,
+    },
+});
