@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import SymptomCard from './SymptomCard';
+import { useTranslation } from 'react-i18next';
 
 interface Symptom {
     id: number;
@@ -18,12 +20,14 @@ interface SymptomsGridProps {
 }
 
 export default function SymptomsGrid({ symptoms, onToggleSymptom, onEdit }: SymptomsGridProps) {
+    const { t } = useTranslation();
+
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <Text style={styles.title}>Symptoms</Text>
-                <TouchableOpacity style={styles.editButton} onPress={onEdit}>
-                    <Text style={styles.editButtonText}>Edit</Text>
+                <Text style={styles.sectionTitle}>{t('home.symptoms')}</Text>
+                <TouchableOpacity onPress={onEdit} style={styles.editButton}>
+                    <Text style={styles.editText}>{t('home.edit')}</Text>
                 </TouchableOpacity>
             </View>
 
@@ -54,7 +58,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 15,
     },
-    title: {
+    sectionTitle: {
         fontSize: 20,
         fontWeight: 'bold',
         color: '#333',
@@ -65,7 +69,7 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         borderRadius: 20,
     },
-    editButtonText: {
+    editText: {
         color: '#FF76A0',
         fontWeight: '600',
     },

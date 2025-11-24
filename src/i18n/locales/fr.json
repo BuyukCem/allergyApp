@@ -1,0 +1,111 @@
+{
+    "tabs": {
+        "home": "Accueil",
+        "stats": "Statistiques",
+        "settings": "Réglages"
+    },
+    "defaultSymptoms": {
+        "itchyEyes": "Yeux qui piquent",
+        "sneezing": "Éternuements",
+        "congestion": "Congestion",
+        "runnyNose": "Nez qui coule"
+    },
+    "home": {
+        "todaysLog": "SUIVI DU JOUR",
+        "howDoYouFeel": "Comment vous sentez-vous ?",
+        "allDoneTitle": "C’est tout pour aujourd’hui !",
+        "allDoneMessage": "Vous avez déjà enregistré vos symptômes pour aujourd’hui. Revenez demain !",
+        "addNote": "Ajouter une note",
+        "notePlaceholder": "Écrivez votre note ici...",
+        "saveDailyLog": "Enregistrer le suivi",
+        "emptyLogTitle": "Suivi vide",
+        "emptyLogMessage": "Veuillez sélectionner au moins un symptôme ou ajouter une note.",
+        "successTitle": "Succès",
+        "successMessage": "Votre suivi du jour a été enregistré !",
+        "symptoms": "SYMPTÔMES",
+        "edit": "Modifier"
+    },
+    "stats": {
+        "weeklyRecap": "Récapitulatif hebdomadaire",
+        "yearlyRecap": "Récapitulatif annuel",
+        "symptomIntensity": "INTENSITÉ DES SYMPTÔMES",
+        "topSymptom": "SYMPTÔME PRINCIPAL",
+        "avgIntensity": "INTENSITÉ MOYENNE",
+        "days": "jours",
+        "week": "Semaine",
+        "year": "Année",
+        "noDataTitle": "Aucune donnée",
+        "noDataMessage": "Commencez à enregistrer vos symptômes pour voir vos statistiques ici.",
+        "intensityNone": "Aucune",
+        "intensityLow": "Faible",
+        "intensityModerate": "Modérée",
+        "intensityHigh": "Élevée",
+        "intensitySevere": "Sévère",
+        "daysOfWeek": {
+            "sun": "Dim",
+            "mon": "Lun",
+            "tue": "Mar",
+            "wed": "Mer",
+            "thu": "Jeu",
+            "fri": "Ven",
+            "sat": "Sam"
+        },
+        "months": {
+            "jan": "Jan",
+            "feb": "Fév",
+            "mar": "Mar",
+            "apr": "Avr",
+            "may": "Mai",
+            "jun": "Juin",
+            "jul": "Juil",
+            "aug": "Août",
+            "sep": "Sept",
+            "oct": "Oct",
+            "nov": "Nov",
+            "dec": "Déc"
+        }
+    },
+    "manageSymptoms": {
+        "title": "Gérer les symptômes",
+        "addNewSymptom": "Ajouter un symptôme",
+        "symptomNamePlaceholder": "Nom du symptôme (ex. : Mal de tête)",
+        "selectIcon": "Sélectionner une icône :",
+        "selectColor": "Sélectionner une couleur :",
+        "addSymptom": "Ajouter le symptôme",
+        "errorTitle": "Erreur",
+        "errorMessage": "Veuillez entrer un nom de symptôme.",
+        "deleteTitle": "Supprimer le symptôme",
+        "deleteMessage": "Êtes-vous sûr ?",
+        "cancel": "Annuler",
+        "delete": "Supprimer"
+    },
+    "settings": {
+        "title": "Réglages",
+        "testDataSection": "🧪 Données de test",
+        "testDataDescription": "Utilisez ces outils pour tester l’écran des statistiques avec des données d’exemple.",
+        "insertTestData": "Insérer des données de test",
+        "insertTestDataSubtitle": "Ajouter 1 an de données d’exemple",
+        "clearAllLogs": "Supprimer tous les suivis",
+        "clearAllLogsSubtitle": "Effacer tous les enregistrements de symptômes",
+        "insertTestDataTitle": "Insérer des données de test",
+        "insertTestDataMessage": "Cela ajoutera 1 an de suivis de test (2025) dans votre base de données. Continuer ?",
+        "clearLogsTitle": "Supprimer tous les suivis",
+        "clearLogsMessage": "Cela SUPPRIMERA TOUS vos suivis de symptômes ! Cette action est irréversible. Continuer ?",
+        "insert": "Insérer",
+        "deleteAll": "Tout supprimer",
+        "successTitle": "Succès",
+        "testDataInserted": "Les données de test pour 2025 ont été ajoutées ! Rendez-vous dans l’onglet Statistiques pour les consulter.",
+        "logsCleared": "Tous les suivis ont été supprimés.",
+        "errorTitle": "Erreur",
+        "testDataError": "Impossible d’insérer les données de test.",
+        "clearLogsError": "Impossible de supprimer les suivis.",
+        "infoMessage": "Les données de test comprennent 1 an de symptômes variés et d’intensités différentes pour vous aider à visualiser l’écran des statistiques."
+    },
+    "intensity": {
+        "great": "Super !",
+        "high": "Élevée",
+        "low": "Faible",
+        "high_label": "ÉLEVÉE",
+        "slideToAdjust": "Faites glisser pour ajuster l’intensité"
+    }
+}

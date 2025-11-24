@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, Dimensions, PanResponder, Animated } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const SLIDER_WIDTH = SCREEN_WIDTH - 40; // Padding
@@ -15,6 +16,7 @@ interface IntensitySliderProps {
 }
 
 export default function IntensitySlider({ onValueChange, onSlidingStart, onSlidingComplete }: IntensitySliderProps) {
+    const { t } = useTranslation();
     // Use standard Animated.Value
     const pan = useRef(new Animated.Value(0)).current;
     const [intensity, setIntensity] = useState(1);
@@ -74,8 +76,8 @@ export default function IntensitySlider({ onValueChange, onSlidingStart, onSlidi
     return (
         <View style={styles.container}>
             <View style={styles.labelsContainer}>
-                <Text style={styles.label}>Great!</Text>
-                <Text style={[styles.label, { color: '#FF76A0', fontSize: 24, fontWeight: 'bold' }]}>High</Text>
+                <Text style={styles.label}>{t('intensity.great')}</Text>
+                <Text style={[styles.label, { color: '#FF76A0', fontSize: 24, fontWeight: 'bold' }]}>{t('intensity.high')}</Text>
             </View>
 
             <View style={styles.sliderContainer}>
@@ -85,8 +87,8 @@ export default function IntensitySlider({ onValueChange, onSlidingStart, onSlidi
                     end={{ x: 1, y: 0 }}
                     style={styles.track}
                 />
-                <Text style={[styles.trackLabel, { left: 20 }]}>LOW</Text>
-                <Text style={[styles.trackLabel, { right: 20 }]}>HIGH</Text>
+                <Text style={[styles.trackLabel, { left: 20 }]}>{t('intensity.low')}</Text>
+                <Text style={[styles.trackLabel, { right: 20 }]}>{t('intensity.high_label')}</Text>
 
                 <Animated.View
                     style={[
@@ -103,7 +105,7 @@ export default function IntensitySlider({ onValueChange, onSlidingStart, onSlidi
                 </Animated.View>
             </View>
 
-            <Text style={styles.instruction}>Slide to adjust intensity</Text>
+            <Text style={styles.instruction}>{t('intensity.slideToAdjust')}</Text>
         </View>
     );
 }

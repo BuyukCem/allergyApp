@@ -1,14 +1,16 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { View, Text, ScrollView, StyleSheet, Image, TextInput, KeyboardAvoidingView, Platform, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { addLog, getAllLogs, getWeeklyAverage, checkLogForToday, getSymptoms } from '../services/database';
 import { useRouter, useFocusEffect } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import IntensitySlider from '../components/IntensitySlider';
 import SymptomsGrid from '../components/SymptomsGrid';
 
 export default function HomeScreen() {
+    const { t } = useTranslation();
     const router = useRouter();
     const [intensity, setIntensity] = useState(5);
     const [symptoms, setSymptoms] = useState<any[]>([]);
@@ -53,11 +55,11 @@ export default function HomeScreen() {
     const handleSave = () => {
         const selectedSymptoms = symptoms.filter(s => s.selected).map(s => s.name);
         if (selectedSymptoms.length === 0 && !note) {
-            Alert.alert("Empty Log", "Please select at least one symptom or add a note.");
+            Alert.alert(t('home.emptyLogTitle'), t('home.emptyLogMessage'));
             return;
         }
         addLog(intensity, selectedSymptoms, note);
-        Alert.alert("Success", "Your daily log has been saved!");
+        Alert.alert(t('home.successTitle'), t('home.successMessage'));
         setNote('');
         setHasLoggedToday(true);
     };
@@ -68,9 +70,9 @@ export default function HomeScreen() {
             <SafeAreaView style={styles.container}>
                 <View style={styles.successContainer}>
                     <Ionicons name="checkmark-circle" size={80} color="#A8E6CF" />
-                    <Text style={styles.successTitle}>All Done for Today!</Text>
+                    <Text style={styles.successTitle}>{t('home.allDoneTitle')}</Text>
                     <Text style={styles.successMessage}>
-                        You have already logged your symptoms for today. Come back tomorrow!
+                        {t('home.allDoneMessage')}
                     </Text>
 
                     <View style={styles.datePill}>
@@ -98,8 +100,8 @@ export default function HomeScreen() {
                 >
                     <View style={styles.header}>
                         <View>
-                            <Text style={styles.subHeader}>TODAY'S LOG</Text>
-                            <Text style={styles.headerTitle}>How do you feel?</Text>
+                            <Text style={styles.subHeader}>{t('home.todaysLog')}</Text>
+                            <Text style={styles.headerTitle}>{t('home.howDoYouFeel')}</Text>
                         </View>
                     </View>
 
@@ -128,11 +130,11 @@ export default function HomeScreen() {
                             <View style={styles.addNoteIcon}>
                                 <Ionicons name="pencil" size={20} color="#8E44AD" />
                             </View>
-                            <Text style={styles.addNoteTitle}>Add Note</Text>
+                            <Text style={styles.addNoteTitle}>{t('home.addNote')}</Text>
                         </View>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="Type your note here..."
+                            placeholder={t('home.notePlaceholder')}
                             placeholderTextColor="#B39DDB"
                             multiline
                             value={note}
@@ -147,7 +149,7 @@ export default function HomeScreen() {
 
                     {/* Save Button */}
                     <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-                        <Text style={styles.saveButtonText}>Save Daily Log</Text>
+                        <Text style={styles.saveButtonText}>{t('home.saveDailyLog')}</Text>
                     </TouchableOpacity>
 
                 </ScrollView>

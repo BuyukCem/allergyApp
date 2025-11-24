@@ -1,0 +1,111 @@
+{
+    "tabs": {
+        "home": "Home",
+        "stats": "Stats",
+        "settings": "Settings"
+    },
+    "defaultSymptoms": {
+        "itchyEyes": "Itchy Eyes",
+        "sneezing": "Sneezing",
+        "congestion": "Congestion",
+        "runnyNose": "Runny Nose"
+    },
+    "home": {
+        "todaysLog": "TODAY'S LOG",
+        "howDoYouFeel": "How do you feel?",
+        "allDoneTitle": "All Done for Today!",
+        "allDoneMessage": "You have already logged your symptoms for today. Come back tomorrow!",
+        "addNote": "Add Note",
+        "notePlaceholder": "Type your note here...",
+        "saveDailyLog": "Save Daily Log",
+        "emptyLogTitle": "Empty Log",
+        "emptyLogMessage": "Please select at least one symptom or add a note.",
+        "successTitle": "Success",
+        "successMessage": "Your daily log has been saved!",
+        "symptoms": "SYMPTOMS",
+        "edit": "Edit"
+    },
+    "stats": {
+        "weeklyRecap": "Weekly Recap",
+        "yearlyRecap": "Yearly Recap",
+        "symptomIntensity": "SYMPTOM INTENSITY",
+        "topSymptom": "TOP SYMPTOM",
+        "avgIntensity": "AVG. INTENSITY",
+        "days": "days",
+        "week": "Week",
+        "year": "Year",
+        "noDataTitle": "No Data Yet",
+        "noDataMessage": "Start logging your symptoms to see statistics here.",
+        "intensityNone": "None",
+        "intensityLow": "Low",
+        "intensityModerate": "Moderate",
+        "intensityHigh": "High",
+        "intensitySevere": "Severe",
+        "daysOfWeek": {
+            "sun": "Sun",
+            "mon": "Mon",
+            "tue": "Tue",
+            "wed": "Wed",
+            "thu": "Thu",
+            "fri": "Fri",
+            "sat": "Sat"
+        },
+        "months": {
+            "jan": "Jan",
+            "feb": "Feb",
+            "mar": "Mar",
+            "apr": "Apr",
+            "may": "May",
+            "jun": "Jun",
+            "jul": "Jul",
+            "aug": "Aug",
+            "sep": "Sep",
+            "oct": "Oct",
+            "nov": "Nov",
+            "dec": "Dec"
+        }
+    },
+    "manageSymptoms": {
+        "title": "Manage Symptoms",
+        "addNewSymptom": "Add New Symptom",
+        "symptomNamePlaceholder": "Symptom Name (e.g., Headache)",
+        "selectIcon": "Select Icon:",
+        "selectColor": "Select Color:",
+        "addSymptom": "Add Symptom",
+        "errorTitle": "Error",
+        "errorMessage": "Please enter a symptom name.",
+        "deleteTitle": "Delete Symptom",
+        "deleteMessage": "Are you sure?",
+        "cancel": "Cancel",
+        "delete": "Delete"
+    },
+    "settings": {
+        "title": "Settings",
+        "testDataSection": "🧪 Test Data",
+        "testDataDescription": "Use these tools to test the statistics screen with sample data",
+        "insertTestData": "Insert Test Data",
+        "insertTestDataSubtitle": "Add 1 year of sample logs",
+        "clearAllLogs": "Clear All Logs",
+        "clearAllLogsSubtitle": "Delete all symptom logs",
+        "insertTestDataTitle": "Insert Test Data",
+        "insertTestDataMessage": "This will add 1 year of test logs (2025) to your database. Continue?",
+        "clearLogsTitle": "Clear All Logs",
+        "clearLogsMessage": "This will DELETE ALL your symptom logs! This action cannot be undone. Continue?",
+        "insert": "Insert",
+        "deleteAll": "Delete All",
+        "successTitle": "Success",
+        "testDataInserted": "Test logs for 2025 inserted! Go to Stats tab to see them.",
+        "logsCleared": "All logs have been deleted.",
+        "errorTitle": "Error",
+        "testDataError": "Failed to insert test data.",
+        "clearLogsError": "Failed to clear logs.",
+        "infoMessage": "Test data includes 1 year of varied symptoms and intensities to help you visualize the statistics screen."
+    },
+    "intensity": {
+        "great": "Great!",
+        "high": "High",
+        "low": "LOW",
+        "high_label": "HIGH",
+        "slideToAdjust": "Slide to adjust intensity"
+    }
+}

@@ -1,28 +1,23 @@
 import { NativeTabs, Icon, Label, VectorIcon } from 'expo-router/unstable-native-tabs';
 import { Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
+    const { t } = useTranslation();
+
     return (
         <NativeTabs>
             <NativeTabs.Trigger name="index">
-                <Label>Home</Label>
+                <Label>{t('tabs.home')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'house', selected: 'house.fill' }} />,
                     android: <Icon src={<VectorIcon family={Ionicons} name="home" />} />,
                 })}
             </NativeTabs.Trigger>
 
-            <NativeTabs.Trigger name="history">
-                <Label>History</Label>
-                {Platform.select({
-                    ios: <Icon sf={{ default: 'clock', selected: 'clock.fill' }} />,
-                    android: <Icon src={<VectorIcon family={Ionicons} name="time" />} />,
-                })}
-            </NativeTabs.Trigger>
-
             <NativeTabs.Trigger name="stats">
-                <Label>Stats</Label>
+                <Label>{t('tabs.stats')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'chart.bar', selected: 'chart.bar.fill' }} />,
                     android: <Icon src={<VectorIcon family={Ionicons} name="stats-chart" />} />,
@@ -30,7 +25,7 @@ export default function TabLayout() {
             </NativeTabs.Trigger>
 
             <NativeTabs.Trigger name="settings">
-                <Label>Settings</Label>
+                <Label>{t('tabs.settings')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} />,
                     android: <Icon src={<VectorIcon family={Ionicons} name="settings" />} />,

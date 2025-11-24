@@ -1,0 +1,111 @@
+{
+    "tabs": {
+        "home": "Ana Sayfa",
+        "stats": "İstatistikler",
+        "settings": "Ayarlar"
+    },
+    "defaultSymptoms": {
+        "itchyEyes": "Kaşıntılı Gözler",
+        "sneezing": "Hapşırma",
+        "congestion": "Tıkanıklık",
+        "runnyNose": "Burun Akıntısı"
+    },
+    "home": {
+        "todaysLog": "BUGÜNÜN KAYDI",
+        "howDoYouFeel": "Nasıl hissediyorsunuz?",
+        "allDoneTitle": "Bugünlük bu kadar!",
+        "allDoneMessage": "Bugünün semptomlarını zaten kaydettiniz. Yarın tekrar gelin!",
+        "addNote": "Not Ekle",
+        "notePlaceholder": "Notunuzu buraya yazın...",
+        "saveDailyLog": "Günlük Kaydı Kaydet",
+        "emptyLogTitle": "Boş Kayıt",
+        "emptyLogMessage": "Lütfen en az bir semptom seçin veya bir not ekleyin.",
+        "successTitle": "Başarılı",
+        "successMessage": "Günlük kaydınız kaydedildi!",
+        "symptoms": "SEMTOMLAR",
+        "edit": "Düzenle"
+    },
+    "stats": {
+        "weeklyRecap": "Haftalık Özet",
+        "yearlyRecap": "Yıllık Özet",
+        "symptomIntensity": "SEMTOM ŞİDDETİ",
+        "topSymptom": "EN SIK SEMPTOM",
+        "avgIntensity": "ORT. ŞİDDET",
+        "days": "gün",
+        "week": "Hafta",
+        "year": "Yıl",
+        "noDataTitle": "Henüz Veri Yok",
+        "noDataMessage": "İstatistikleri görmek için semptom kaydı eklemeye başlayın.",
+        "intensityNone": "Yok",
+        "intensityLow": "Düşük",
+        "intensityModerate": "Orta",
+        "intensityHigh": "Yüksek",
+        "intensitySevere": "Şiddetli",
+        "daysOfWeek": {
+            "sun": "Paz",
+            "mon": "Pzt",
+            "tue": "Sal",
+            "wed": "Çar",
+            "thu": "Per",
+            "fri": "Cum",
+            "sat": "Cmt"
+        },
+        "months": {
+            "jan": "Oca",
+            "feb": "Şub",
+            "mar": "Mar",
+            "apr": "Nis",
+            "may": "May",
+            "jun": "Haz",
+            "jul": "Tem",
+            "aug": "Ağu",
+            "sep": "Eyl",
+            "oct": "Eki",
+            "nov": "Kas",
+            "dec": "Ara"
+        }
+    },
+    "manageSymptoms": {
+        "title": "Semptomları Yönet",
+        "addNewSymptom": "Yeni Semptom Ekle",
+        "symptomNamePlaceholder": "Semptom Adı (örn. Baş Ağrısı)",
+        "selectIcon": "Simge Seç:",
+        "selectColor": "Renk Seç:",
+        "addSymptom": "Semptom Ekle",
+        "errorTitle": "Hata",
+        "errorMessage": "Lütfen bir semptom adı girin.",
+        "deleteTitle": "Semptomu Sil",
+        "deleteMessage": "Emin misiniz?",
+        "cancel": "İptal",
+        "delete": "Sil"
+    },
+    "settings": {
+        "title": "Ayarlar",
+        "testDataSection": "🧪 Test Verileri",
+        "testDataDescription": "İstatistik ekranını örnek verilerle test etmek için bu araçları kullanın",
+        "insertTestData": "Test Verilerini Ekle",
+        "insertTestDataSubtitle": "1 yıllık örnek kayıt ekleyin",
+        "clearAllLogs": "Tüm Kayıtları Sil",
+        "clearAllLogsSubtitle": "Tüm semptom kayıtlarını silin",
+        "insertTestDataTitle": "Test Verilerini Ekle",
+        "insertTestDataMessage": "Bu işlem, veritabanınıza 1 yıllık (2025) test kayıtları ekler. Devam edilsin mi?",
+        "clearLogsTitle": "Tüm Kayıtları Sil",
+        "clearLogsMessage": "Bu işlem TÜM semptom kayıtlarınızı SİLECEKTİR! Bu işlem geri alınamaz. Devam edilsin mi?",
+        "insert": "Ekle",
+        "deleteAll": "Hepsini Sil",
+        "successTitle": "Başarılı",
+        "testDataInserted": "2025 test verileri eklendi! Görmek için İstatistikler sekmesine gidin.",
+        "logsCleared": "Tüm kayıtlar silindi.",
+        "errorTitle": "Hata",
+        "testDataError": "Test verileri eklenemedi.",
+        "clearLogsError": "Kayıtlar silinemedi.",
+        "infoMessage": "Test verileri, istatistik ekranını daha iyi görüntülemenize yardımcı olmak için çeşitli semptomlar ve şiddet seviyeleri içerir."
+    },
+    "intensity": {
+        "great": "Harika!",
+        "high": "Yüksek",
+        "low": "Düşük",
+        "high_label": "YÜKSEK",
+        "slideToAdjust": "Şiddeti ayarlamak için kaydırın"
+    }
+}

@@ -5,11 +5,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { getSymptoms, addSymptom, deleteSymptom, updateSymptomOrder } from '../services/database';
 import { useRouter } from 'expo-router';
 import { FlatList } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 const ICONS = ['eye', 'water', 'medical', 'sunny', 'thermometer', 'fitness', 'nutrition', 'medkit'];
 const COLORS = ['#FF76A0', '#76D6FF', '#A8E6CF', '#FFD3B6', '#E6A8D7', '#FFF59D'];
 
 export default function ManageSymptomsScreen() {
+    const { t } = useTranslation();
     const router = useRouter();
     const [symptoms, setSymptoms] = useState<any[]>([]);
     const [newName, setNewName] = useState('');
@@ -27,7 +29,7 @@ export default function ManageSymptomsScreen() {
 
     const handleAdd = () => {
         if (!newName.trim()) {
-            Alert.alert("Error", "Please enter a symptom name.");
+            Alert.alert(t('manageSymptoms.errorTitle'), t('manageSymptoms.errorMessage'));
             return;
         }
         addSymptom(newName, selectedIcon, selectedColor);
@@ -37,12 +39,12 @@ export default function ManageSymptomsScreen() {
 
     const handleDelete = (id: number) => {
         Alert.alert(
-            "Delete Symptom",
-            "Are you sure?",
+            t('manageSymptoms.deleteTitle'),
+            t('manageSymptoms.deleteMessage'),
             [
-                { text: "Cancel", style: "cancel" },
+                { text: t('manageSymptoms.cancel'), style: "cancel" },
                 {
-                    text: "Delete",
+                    text: t('manageSymptoms.delete'),
                     style: "destructive",
                     onPress: () => {
                         deleteSymptom(id);
@@ -79,20 +81,20 @@ export default function ManageSymptomsScreen() {
                     <TouchableOpacity onPress={() => router.back()}>
                         <Ionicons name="arrow-back" size={24} color="#333" />
                     </TouchableOpacity>
-                    <Text style={styles.headerTitle}>Manage Symptoms</Text>
+                    <Text style={styles.headerTitle}>{t('manageSymptoms.title')}</Text>
                     <View style={{ width: 24 }} />
                 </View>
 
                 <View style={styles.formContainer}>
-                    <Text style={styles.sectionTitle}>Add New Symptom</Text>
+                    <Text style={styles.sectionTitle}>{t('manageSymptoms.addNewSymptom')}</Text>
                     <TextInput
                         style={styles.input}
-                        placeholder="Symptom Name (e.g., Headache)"
+                        placeholder={t('manageSymptoms.symptomNamePlaceholder')}
                         value={newName}
                         onChangeText={setNewName}
                     />
 
-                    <Text style={styles.label}>Select Icon:</Text>
+                    <Text style={styles.label}>{t('manageSymptoms.selectIcon')}</Text>
                     <FlatList
                         data={ICONS}
                         horizontal
@@ -111,7 +113,7 @@ export default function ManageSymptomsScreen() {
                         onDragEnd={() => { }}
                     />
 
-                    <Text style={styles.label}>Select Color:</Text>
+                    <Text style={styles.label}>{t('manageSymptoms.selectColor')}</Text>
                     <FlatList
                         data={COLORS}
                         horizontal
@@ -129,7 +131,7 @@ export default function ManageSymptomsScreen() {
                     />
 
                     <TouchableOpacity style={styles.addButton} onPress={handleAdd}>
-                        <Text style={styles.addButtonText}>Add Symptom</Text>
+                        <Text style={styles.addButtonText}>{t('manageSymptoms.addSymptom')}</Text>
                     </TouchableOpacity>
                 </View>
 

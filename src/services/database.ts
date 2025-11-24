@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import i18n from '../i18n/i18n';
 
 // 1. Ouvrir la base de données (elle sera créée automatiquement si elle n'existe pas)
 const db = SQLite.openDatabaseSync('allergyApp.db');
@@ -43,10 +44,10 @@ const seedSymptoms = () => {
     // @ts-ignore
     if (count.count === 0) {
         const initialSymptoms = [
-            { name: 'Itchy Eyes', icon: 'eye', color: '#FF76A0', order_index: 0 },
-            { name: 'Sneezing', icon: 'water', color: '#76D6FF', order_index: 1 },
-            { name: 'Congestion', icon: 'medical', color: '#A8E6CF', order_index: 2 },
-            { name: 'Runny Nose', icon: 'sunny', color: '#FFD3B6', order_index: 3 },
+            { name: i18n.t('defaultSymptoms.itchyEyes'), icon: 'eye', color: '#FF76A0', order_index: 0 },
+            { name: i18n.t('defaultSymptoms.sneezing'), icon: 'water', color: '#76D6FF', order_index: 1 },
+            { name: i18n.t('defaultSymptoms.congestion'), icon: 'medical', color: '#A8E6CF', order_index: 2 },
+            { name: i18n.t('defaultSymptoms.runnyNose'), icon: 'sunny', color: '#FFD3B6', order_index: 3 },
         ];
 
         const stmt = db.prepareSync('INSERT INTO symptoms (name, icon, color, order_index) VALUES ($name, $icon, $color, $order_index)');
@@ -148,4 +149,95 @@ export const checkLogForToday = () => {
 export const saveUserProfile = (pseudo: string) => {
     console.log("Saving user profile:", pseudo);
     // Placeholder for actual implementation
+};
+
+// --- STATS FUNCTIONS ---
+
+export const getWeeklyStats = () => {
+    const result = db.getAllSync(`
+        SELECT 
+            date(date, 'localtime') as day,
+            intensity
+        FROM daily_logs 
+        WHERE date >= date('now', '-7 days', 'localtime')
+        ORDER BY date ASC
+    `);
+    return result;
+};
+
+
+export const getYearlyStats = () => {
+    // Get data grouped by month for the current year
+    const result = db.getAllSync(`
+        SELECT 
+            strftime('%m', date) as month,
+            AVG(intensity) as avgIntensity
+        FROM daily_logs 
+        WHERE date >= date('now', 'start of year')
+        GROUP BY month
+        ORDER BY date ASC
+    `);
+    return result;
+};
+
+export const getTopSymptom = (period: 'week' | 'month' | 'year') => {
+    let dateFilter = '';
+    switch (period) {
+        case 'week':
+            dateFilter = "date >= date('now', '-7 days')";
+            break;
+        case 'month':
+            dateFilter = "date >= date('now', 'start of month')";
+            break;
+        case 'year':
+            dateFilter = "date >= date('now', 'start of year')";
+            break;
+    }
+
+    const logs = db.getAllSync(`SELECT symptoms FROM daily_logs WHERE ${dateFilter}`);
+
+    // Count symptom occurrences
+    const symptomCounts: { [key: string]: number } = {};
+    logs.forEach((log: any) => {
+        if (log.symptoms) {
+            const symptoms = JSON.parse(log.symptoms);
+            symptoms.forEach((symptom: string) => {
+                symptomCounts[symptom] = (symptomCounts[symptom] || 0) + 1;
+            });
+        }
+    });
+
+    // Find the most frequent symptom
+    let topSymptom = { name: '', count: 0 };
+    Object.entries(symptomCounts).forEach(([name, count]) => {
+        if (count > topSymptom.count) {
+            topSymptom = { name, count };
+        }
+    });
+
+    return topSymptom;
+};
+
+export const getAverageIntensity = (period: 'week' | 'month' | 'year') => {
+    let dateFilter = '';
+    switch (period) {
+        case 'week':
+            dateFilter = "date >= date('now', '-7 days')";
+            break;
+        case 'month':
+            dateFilter = "date >= date('now', 'start of month')";
+            break;
+        case 'year':
+            dateFilter = "date >= date('now', 'start of year')";
+            break;
+    }
+
+    const result = db.getFirstSync(`
+        SELECT AVG(intensity) as average 
+        FROM daily_logs 
+        WHERE ${dateFilter}
+    `);
+
+    // @ts-ignore
+    return result?.average || 0;
 };

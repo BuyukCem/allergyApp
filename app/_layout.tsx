@@ -1,3 +1,4 @@
+import '../src/i18n/i18n'; // Initialize i18n
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View, ActivityIndicator } from 'react-native';
