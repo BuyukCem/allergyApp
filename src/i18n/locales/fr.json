@@ -68,10 +68,13 @@
     "manageSymptoms": {
         "title": "Gérer les symptômes",
         "addNewSymptom": "Ajouter un symptôme",
+        "editSymptom": "Modifier le symptôme",
         "symptomNamePlaceholder": "Nom du symptôme (ex. : Mal de tête)",
         "selectIcon": "Sélectionner une icône :",
         "selectColor": "Sélectionner une couleur :",
         "addSymptom": "Ajouter le symptôme",
+        "updateSymptom": "Mettre à jour le symptôme",
+        "cancelEdit": "Annuler",
         "errorTitle": "Erreur",
         "errorMessage": "Veuillez entrer un nom de symptôme.",
         "deleteTitle": "Supprimer le symptôme",

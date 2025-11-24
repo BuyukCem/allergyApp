@@ -19,7 +19,7 @@ export default function TabLayout() {
             <NativeTabs.Trigger name="stats">
                 <Label>{t('tabs.stats')}</Label>
                 {Platform.select({
-                    ios: <Icon sf={{ default: 'chart.bar', selected: 'chart.bar.fill' }} />,
+                    ios: <Icon sf={{ default: 'chart.xyaxis.line', selected: 'chart.xyaxis.line' }} />,
                     android: <Icon src={<VectorIcon family={Ionicons} name="stats-chart" />} />,
                 })}
             </NativeTabs.Trigger>

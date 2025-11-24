@@ -81,6 +81,10 @@ export const deleteSymptom = (id: number) => {
     db.runSync('DELETE FROM symptoms WHERE id = ?', [id]);
 };
 
+export const updateSymptom = (id: number, name: string, icon: string, color: string) => {
+    db.runSync('UPDATE symptoms SET name = ?, icon = ?, color = ? WHERE id = ?', [name, icon, color, id]);
+};
+
 export const updateSymptomOrder = (symptoms: { id: number, order_index: number }[]) => {
     const stmt = db.prepareSync('UPDATE symptoms SET order_index = $order_index WHERE id = $id');
     try {

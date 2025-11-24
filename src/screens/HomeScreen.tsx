@@ -128,7 +128,7 @@ export default function HomeScreen() {
                     <View style={styles.addNoteContainer}>
                         <View style={styles.addNoteHeader}>
                             <View style={styles.addNoteIcon}>
-                                <Ionicons name="pencil" size={20} color="#8E44AD" />
+                                <Ionicons name="create" size={20} color="#8E44AD" />
                             </View>
                             <Text style={styles.addNoteTitle}>{t('home.addNote')}</Text>
                         </View>

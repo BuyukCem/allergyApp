@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { getSymptoms, addSymptom, deleteSymptom, updateSymptomOrder } from '../services/database';
+import { getSymptoms, addSymptom, deleteSymptom, updateSymptomOrder, updateSymptom } from '../services/database';
 import { useRouter } from 'expo-router';
 import { FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ export default function ManageSymptomsScreen() {
     const [newName, setNewName] = useState('');
     const [selectedIcon, setSelectedIcon] = useState(ICONS[0]);
     const [selectedColor, setSelectedColor] = useState(COLORS[0]);
+    const [editingSymptomId, setEditingSymptomId] = useState<number | null>(null);
 
     useEffect(() => {
         loadSymptoms();
@@ -55,21 +56,46 @@ export default function ManageSymptomsScreen() {
         );
     };
 
-    const renderItem = ({ item }: { item: any }) => (
-        <View>
-            <View
-                style={styles.itemContainer}
-            >
-                <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
-                    <Ionicons name={item.icon} size={24} color="white" />
-                </View>
-                <Text style={styles.itemName}>{item.name}</Text>
+    const handleEdit = (symptom: any) => {
+        setEditingSymptomId(symptom.id);
+        setNewName(symptom.name);
+        setSelectedIcon(symptom.icon);
+        setSelectedColor(symptom.color);
+    };
 
-                <View style={styles.actionsContainer}>
-                    <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.deleteButton}>
-                        <Ionicons name="trash-outline" size={24} color="#FF5252" />
-                    </TouchableOpacity>
-                </View>
+    const handleUpdate = () => {
+        if (!newName.trim()) {
+            Alert.alert(t('manageSymptoms.errorTitle'), t('manageSymptoms.errorMessage'));
+            return;
+        }
+        if (editingSymptomId !== null) {
+            updateSymptom(editingSymptomId, newName, selectedIcon, selectedColor);
+            cancelEdit();
+            loadSymptoms();
+        }
+    };
+
+    const cancelEdit = () => {
+        setEditingSymptomId(null);
+        setNewName('');
+        setSelectedIcon(ICONS[0]);
+        setSelectedColor(COLORS[0]);
+    };
+
+    const renderItem = ({ item }: { item: any }) => (
+        <View style={styles.itemContainer}>
+            <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
+                <Ionicons name={item.icon} size={24} color="white" />
+            </View>
+            <Text style={styles.itemName}>{item.name}</Text>
+
+            <View style={styles.actionsContainer}>
+                <TouchableOpacity onPress={() => handleEdit(item)} style={styles.editButton}>
+                    <Ionicons name="create" size={24} color="#4A90E2" />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.deleteButton}>
+                    <Ionicons name="trash-outline" size={24} color="#FF5252" />
+                </TouchableOpacity>
             </View>
         </View>
     );
@@ -86,7 +112,16 @@ export default function ManageSymptomsScreen() {
                 </View>
 
                 <View style={styles.formContainer}>
-                    <Text style={styles.sectionTitle}>{t('manageSymptoms.addNewSymptom')}</Text>
+                    <View style={styles.formHeader}>
+                        <Text style={styles.sectionTitle}>
+                            {editingSymptomId ? t('manageSymptoms.editSymptom') : t('manageSymptoms.addNewSymptom')}
+                        </Text>
+                        {editingSymptomId && (
+                            <TouchableOpacity onPress={cancelEdit} style={styles.cancelButton}>
+                                <Text style={styles.cancelButtonText}>{t('manageSymptoms.cancelEdit')}</Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
                     <TextInput
                         style={styles.input}
                         placeholder={t('manageSymptoms.symptomNamePlaceholder')}
@@ -109,8 +144,6 @@ export default function ManageSymptomsScreen() {
                         )}
                         keyExtractor={item => item}
                         style={styles.selectionList}
-                        // Disable drag for this list
-                        onDragEnd={() => { }}
                     />
 
                     <Text style={styles.label}>{t('manageSymptoms.selectColor')}</Text>
@@ -126,12 +159,15 @@ export default function ManageSymptomsScreen() {
                         )}
                         keyExtractor={item => item}
                         style={styles.selectionList}
-                        // Disable drag for this list
-                        onDragEnd={() => { }}
                     />
 
-                    <TouchableOpacity style={styles.addButton} onPress={handleAdd}>
-                        <Text style={styles.addButtonText}>{t('manageSymptoms.addSymptom')}</Text>
+                    <TouchableOpacity
+                        style={styles.addButton}
+                        onPress={editingSymptomId ? handleUpdate : handleAdd}
+                    >
+                        <Text style={styles.addButtonText}>
+                            {editingSymptomId ? t('manageSymptoms.updateSymptom') : t('manageSymptoms.addSymptom')}
+                        </Text>
                     </TouchableOpacity>
                 </View>
 
@@ -271,7 +307,28 @@ const styles = StyleSheet.create({
         padding: 5,
         marginRight: 5,
     },
+    editButton: {
+        padding: 5,
+        marginRight: 10,
+    },
     deleteButton: {
         padding: 5,
+    },
+    formHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 0,
+    },
+    cancelButton: {
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        backgroundColor: '#F0F0F0',
+        borderRadius: 8,
+    },
+    cancelButtonText: {
+        color: '#666',
+        fontSize: 14,
+        fontWeight: '600',
     },
 });

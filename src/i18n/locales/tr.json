@@ -68,10 +68,13 @@
     "manageSymptoms": {
         "title": "Semptomları Yönet",
         "addNewSymptom": "Yeni Semptom Ekle",
+        "editSymptom": "Semptomu Düzenle",
         "symptomNamePlaceholder": "Semptom Adı (örn. Baş Ağrısı)",
         "selectIcon": "Simge Seç:",
         "selectColor": "Renk Seç:",
         "addSymptom": "Semptom Ekle",
+        "updateSymptom": "Semptomu Güncelle",
+        "cancelEdit": "İptal",
         "errorTitle": "Hata",
         "errorMessage": "Lütfen bir semptom adı girin.",
         "deleteTitle": "Semptomu Sil",

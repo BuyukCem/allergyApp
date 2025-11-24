@@ -68,10 +68,13 @@
     "manageSymptoms": {
         "title": "Manage Symptoms",
         "addNewSymptom": "Add New Symptom",
+        "editSymptom": "Edit Symptom",
         "symptomNamePlaceholder": "Symptom Name (e.g., Headache)",
         "selectIcon": "Select Icon:",
         "selectColor": "Select Color:",
         "addSymptom": "Add Symptom",
+        "updateSymptom": "Update Symptom",
+        "cancelEdit": "Cancel",
         "errorTitle": "Error",
         "errorMessage": "Please enter a symptom name.",
         "deleteTitle": "Delete Symptom",
