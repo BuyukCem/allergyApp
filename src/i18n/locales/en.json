@@ -102,7 +102,9 @@
         "errorTitle": "Error",
         "testDataError": "Failed to insert test data.",
         "clearLogsError": "Failed to clear logs.",
-        "infoMessage": "Test data includes 1 year of varied symptoms and intensities to help you visualize the statistics screen."
+        "infoMessage": "Test data includes 1 year of varied symptoms and intensities to help you visualize the statistics screen.",
+        "exportData": "Export Data",
+        "exportDataSubtitle": "Export all logs and symptoms as CSV"
     },
     "intensity": {
         "great": "Great!",

@@ -12,7 +12,8 @@ export default function TabLayout() {
                 <Label>{t('tabs.home')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'house', selected: 'house.fill' }} />,
-                    android: <Icon src={<VectorIcon family={Ionicons} name="home" />} />,
+                    // @ts-ignore
+                    android: <Icon family={Ionicons} name="home" />,
                 })}
             </NativeTabs.Trigger>
 
@@ -20,7 +21,8 @@ export default function TabLayout() {
                 <Label>{t('tabs.stats')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'chart.xyaxis.line', selected: 'chart.xyaxis.line' }} />,
-                    android: <Icon src={<VectorIcon family={Ionicons} name="stats-chart" />} />,
+                    // @ts-ignore
+                    android: <Icon family={Ionicons} name="stats-chart" />,
                 })}
             </NativeTabs.Trigger>
 
@@ -28,7 +30,8 @@ export default function TabLayout() {
                 <Label>{t('tabs.settings')}</Label>
                 {Platform.select({
                     ios: <Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} />,
-                    android: <Icon src={<VectorIcon family={Ionicons} name="settings" />} />,
+                    // @ts-ignore
+                    android: <Icon family={Ionicons} name="settings" />,
                 })}
             </NativeTabs.Trigger>
         </NativeTabs>

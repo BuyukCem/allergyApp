@@ -57,7 +57,7 @@ export const insertTestData = () => {
         };
     };
 
-    const testLogs = [];
+    const testLogs: { date: string; intensity: number; symptoms: string[]; note: string; }[] = [];
     const startDate = new Date('2025-01-01T10:00:00.000Z');
     const endDate = new Date('2025-12-31T10:00:00.000Z');
 

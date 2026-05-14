@@ -102,7 +102,9 @@
         "errorTitle": "Hata",
         "testDataError": "Test verileri eklenemedi.",
         "clearLogsError": "Kayıtlar silinemedi.",
-        "infoMessage": "Test verileri, istatistik ekranını daha iyi görüntülemenize yardımcı olmak için çeşitli semptomlar ve şiddet seviyeleri içerir."
+        "infoMessage": "Test verileri, istatistik ekranını görselleştirmenize yardımcı olmak için bir yıl boyunca çeşitli semptomlar ve şiddetler içerir.",
+        "exportData": "Verileri Dışa Aktar",
+        "exportDataSubtitle": "Tüm günlük ve semptomları CSV olarak dışa aktar"
     },
     "intensity": {
         "great": "Harika!",

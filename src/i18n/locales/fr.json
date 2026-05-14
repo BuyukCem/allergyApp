@@ -102,7 +102,9 @@
         "errorTitle": "Erreur",
         "testDataError": "Impossible d’insérer les données de test.",
         "clearLogsError": "Impossible de supprimer les suivis.",
-        "infoMessage": "Les données de test comprennent 1 an de symptômes variés et d’intensités différentes pour vous aider à visualiser l’écran des statistiques."
+        "infoMessage": "Les données de test comprennent 1 an de symptômes variés et d’intensités différentes pour vous aider à visualiser l’écran des statistiques.",
+        "exportData": "Exporter les données",
+        "exportDataSubtitle": "Exporter tous les journaux et symptômes au format CSV"
     },
     "intensity": {
         "great": "Super !",

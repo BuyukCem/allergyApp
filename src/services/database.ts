@@ -245,3 +245,40 @@ export const getAverageIntensity = (period: 'week' | 'month' | 'year') => {
     // @ts-ignore
     return result?.average || 0;
 };
+
+// --- EXPORT FUNCTIONS ---
+
+export const exportDataToCSV = (): string => {
+    try {
+        // Get all data
+        const logs = db.getAllSync('SELECT * FROM daily_logs ORDER BY date DESC');
+        const symptoms = db.getAllSync('SELECT * FROM symptoms ORDER BY order_index ASC');
+
+        // Create CSV content
+        let csv = '';
+
+        // Symptoms section
+        csv += 'SYMPTOMES / SYMPTOMS\n';
+        csv += 'ID,Nom / Name,Icone / Icon,Couleur / Color,Ordre / Order\n';
+        symptoms.forEach((symptom: any) => {
+            csv += `${symptom.id},"${symptom.name}",${symptom.icon},${symptom.color},${symptom.order_index}\n`;
+        });
+
+        csv += '\n';
+
+        // Daily logs section
+        csv += 'SUIVIS QUOTIDIENS / DAILY LOGS\n';
+        csv += 'ID,Date,Intensite / Intensity,Symptomes / Symptoms,Note / Note\n';
+        logs.forEach((log: any) => {
+            const symptomsArray = log.symptoms ? JSON.parse(log.symptoms) : [];
+            const symptomsStr = symptomsArray.join('; ');
+            const noteStr = log.note ? log.note.replace(/"/g, '""') : ''; // Escape quotes
+            csv += `${log.id},${log.date},${log.intensity},"${symptomsStr}","${noteStr}"\n`;
+        });
+
+        return csv;
+    } catch (error) {
+        console.error('Error exporting data to CSV:', error);
+        throw error;
+    }
+};

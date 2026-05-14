@@ -3,6 +3,9 @@ import { View, Text, TouchableOpacity, StyleSheet, Alert, ScrollView } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { insertTestData, clearAllLogs } from '../services/testData';
+import { exportDataToCSV } from '../services/database';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
 import { useTranslation } from 'react-i18next';
 
 export default function SettingsScreen() {
@@ -51,6 +54,23 @@ export default function SettingsScreen() {
         );
     };
 
+    // Export data to CSV and share
+    const handleExportData = async () => {
+        try {
+            // exportDataToCSV is synchronous
+            const csv = exportDataToCSV();
+            // @ts-ignore: documentDirectory may not be typed correctly
+            const fileUri = FileSystem.documentDirectory + 'allergy_data.csv';
+            // @ts-ignore: EncodingType may not be recognized in typings
+            await FileSystem.writeAsStringAsync(fileUri, csv);
+            await Sharing.shareAsync(fileUri);
+        } catch (e) {
+            console.error('Export error', e);
+            // @ts-ignore: e may not have message property
+            Alert.alert(t('settings.errorTitle'), e?.message ?? 'Export failed');
+        }
+    };
+
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -77,6 +97,14 @@ export default function SettingsScreen() {
                         <View style={styles.buttonTextContainer}>
                             <Text style={[styles.buttonTitle, styles.dangerText]}>{t('settings.clearAllLogs')}</Text>
                             <Text style={styles.buttonSubtitle}>{t('settings.clearAllLogsSubtitle')}</Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={20} color="#999" />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.button} onPress={handleExportData}>
+                        <Ionicons name="download" size={24} color="#4CAF50" />
+                        <View style={styles.buttonTextContainer}>
+                            <Text style={styles.buttonTitle}>{t('settings.exportData')}</Text>
+                            <Text style={styles.buttonSubtitle}>{t('settings.exportDataSubtitle')}</Text>
                         </View>
                         <Ionicons name="chevron-forward" size={20} color="#999" />
                     </TouchableOpacity>
